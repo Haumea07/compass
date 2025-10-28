@@ -1,0 +1,402 @@
+:root {
+  --yellow: #ffce00;
+  --white: #fff;
+  --dark: #333;
+  --blue: #00BFFF;
+  --maroon: #8C161E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html,
+body {
+  height: 99%;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--dark);
+}
+
+video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  background: var(--dark);
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 46.875rem;
+  top: 20%;
+  left: 25%;
+  transform: none;
+  position: relative;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px;
+}
+
+.container-signup {
+  background: var(--dark);
+  width: 90%;
+  max-width: 46.875rem;
+  padding: 1.5rem;
+  margin: 1rem auto;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px;
+}
+
+form {
+  margin: 0 2rem;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--yellow);
+}
+
+.input-group select {
+  font-size: 1.2rem;
+}
+
+input {
+  color: var(--white);
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--white);
+  padding-left: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.input-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.input-group.half-width {
+  flex: 1;
+}
+
+.input-group .small {
+  flex: 0 0 48%;
+}
+
+.input-group option {
+  background-color: var(--dark);
+}
+
+input[type="date"] {
+  color: white;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid white;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.input-group {
+  padding: 2.5% 0;
+  position: relative;
+}
+
+.input-group i {
+  position: absolute;
+  color: var(--blue);
+}
+
+.input-group p {
+  color: var(--white);
+  margin-top: -2rem;
+}
+
+.input-group a {
+  color: var(--blue);
+}
+
+input:focus {
+  background-color: transparent;
+  outline: transparent;
+  border-bottom: 2px solid var(--yellow);
+}
+
+input::placeholder {
+  color: transparent;
+}
+
+input:focus~label,
+input:not(:placeholder-shown)~label {
+  top: -3em;
+  color: var(--yellow);
+  font-size: 0.938rem;
+}
+
+input:focus~label #bday,
+input:not(:placeholder-shown)~label {
+  color: var(--white);
+}
+
+.input-group i.password-hide {
+  position: absolute;
+  top: 20%;
+  right: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--blue);
+}
+
+label {
+  color: var(--white);
+  position: relative;
+  left: 1.2em;
+  top: -1.3em;
+  cursor: auto;
+  transition: 0.3s ease all;
+}
+
+select {
+  color: var(--white);
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--white);
+  padding-left: 1.5rem;
+  font-size: 1rem;
+}
+
+select:focus {
+  outline: none;
+  border-bottom: 2px solid var(--yellow);
+}
+
+select:invalid {
+  color: var(--white);
+}
+
+.recover {
+  text-align: right;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.recover a {
+  text-decoration: none;
+  color: var(--blue);
+}
+
+.recover a:hover {
+  color: var(--maroon);
+  text-decoration: underline;
+}
+
+.btn {
+  font-size: 1.1rem;
+  padding: 8px 0;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  width: 100%;
+  background: var(--yellow);
+  color: var(--white);
+  cursor: pointer;
+  transition: 0.5s;
+  margin-top: -1rem;
+}
+
+.btn:hover {
+  background: var(--maroon);
+}
+
+.or {
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  color: var(--white);
+}
+
+.icons {
+  text-align: center;
+}
+
+.icons i {
+  color: var(--blue);
+  background-color: var(--dark);
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin: 0 15px;
+  transition: 0.3s;
+}
+
+.icons i:hover {
+  font-size: 1.6rem;
+  border: 2px solid var(--yellow);
+}
+
+.links {
+  color: var(--white);
+  display: flex;
+  justify-content: space-around;
+  padding: 0 4rem;
+  margin-top: 0.9rem;
+  font-weight: bold;
+}
+
+button {
+  color: var(--yellow);
+  border: none;
+  background-color: transparent;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-left: -18rem;
+}
+
+button:hover {
+  text-decoration: underline;
+  color: var(--maroon);
+}
+
+.small-note {
+  margin-top: -2rem;
+  display: block;
+  text-align: justify;
+  color: var(--white);
+}
+
+.required-star {
+  color: red;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.8rem;
+  display: none;
+  text-align: center;
+}
+
+.optional-note {
+  color: gray;
+  font-size: 0.8rem;
+  font-style: italic;
+  margin-left: 0.25rem;
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;
+  -webkit-box-shadow: 0 0 0px 1000px #333 inset !important;
+  background-color: #333 !important;
+}
+
+input:-webkit-autofill:focus {
+  background-color: #333 !important;
+  color: white !important;
+}
+
+input:-webkit-autofill.invalid {
+  border-bottom: 2px solid red !important;
+}
+
+input:-webkit-autofill.valid {
+  border-bottom: 2px solid limegreen !important;
+}
+
+
+@media (max-width: 599px) {
+  .input-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+@media (max-width: 599px) {
+
+  .container-signup,
+  .container {
+    width: 90%;
+    padding: 1.5rem;
+    margin: 1rem auto;
+    left: 0;
+    top: 0;
+    transform: none;
+  }
+
+  form {
+    margin: 0;
+  }
+
+  .form-title {
+    font-size: 1.3rem;
+  }
+
+  input,
+  select {
+    font-size: 1rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    font-size: 1rem;
+    padding: 10px;
+  }
+
+  .icons i {
+    padding: 0.6rem 1rem;
+    font-size: 1.3rem;
+    margin: 0 10px;
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    margin-top: 1rem;
+  }
+
+  button {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .small-note {
+    font-size: 0.75rem;
+  }
+
+  .error-message {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 599px) {
+  video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
