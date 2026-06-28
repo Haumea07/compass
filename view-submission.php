@@ -7,18 +7,15 @@ if (!isset($_SESSION['email'])) {
 $email = $_SESSION['email'];
 
 // Connect to the database
-$host = "localhost";
-$dbUser = "root";
-$dbPass = "";
-$dbName = "compass";
+require_once __DIR__ . '/config.php';
 
-$conn = new mysqli($host, $dbUser, $dbPass, $dbName);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 if ($conn->connect_error) {
   die("Connection failed: " . $conn->connect_error);
 }
 
 $sql = "
-SELECT 
+SELECT
     destination,
     city,
     GROUP_CONCAT(CASE WHEN detail_type = 'activity' THEN detail_value END SEPARATOR ', ') AS activity,

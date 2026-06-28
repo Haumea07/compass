@@ -5,6 +5,7 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 require __DIR__ . "/vendor/autoload.php";
+require_once __DIR__ . "/config.php";
 
 $mail = new PHPMailer(true);
 
@@ -13,11 +14,12 @@ $mail = new PHPMailer(true);
 
 $mail->isSMTP();
 $mail->SMTPAuth = true;
-$mail->Host = "smtp.gmail.com";
+$mail->Host       = SMTP_HOST;
 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-$mail->Port = 587;
-$mail->Username = "bssagent30@gmail.com";
-$mail->Password = "udvf fmlp qqex uthk";
+$mail->Port       = SMTP_PORT;
+$mail->Username   = SMTP_USER;
+$mail->Password   = SMTP_PASS;
 $mail->isHtml(true);
 
 return $mail;
+?>

@@ -1,24 +1,49 @@
 <?php
-date_default_timezone_set('Asia/Manila'); // or your actual timezone
-include 'connect.php';
+// ============================================================
+// USER REGISTRATION & LOGIN HANDLER
+// ============================================================
+
+// --- DEBUG: Remove these lines once the site works ---
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+// ----------------------------------------------------
+
+date_default_timezone_set('Asia/Manila');
+
+// Start session BEFORE any output
 session_start();
 
-//Signup
+include 'connect.php';
+
+// Verify database connection
+if (!$conn || $conn->connect_error) {
+    die("Database not available. Please try again later.");
+}
+
+// ============================================================
+// SIGNUP
+// ============================================================
 if (isset($_POST['signUp'])) {
-    $firstName = $_POST['firstName'];
-    $lastName = $_POST['lastName'];
-    $middleName = $_POST['middleName'];
-    $birthday = $_POST['bday'];
-    $gender = $_POST['gender'];
-    $contact = $_POST['contactNumber'];
-    $email = $_POST['email'];
+    // Sanitize inputs
+    $firstName  = trim($_POST['firstName']);
+    $lastName   = trim($_POST['lastName']);
+    $middleName = trim($_POST['middleName']);
+    $birthday   = trim($_POST['bday']);
+    $gender     = trim($_POST['gender']);
+    $contact    = trim($_POST['contactNumber']);
+    $email      = trim($_POST['email']);
     $rawPassword = $_POST['password_hash'];
 
+    // Hash password
     $password = password_hash($rawPassword, PASSWORD_DEFAULT);
 
     // Check if email already exists
     $checkEmail = "SELECT * FROM users WHERE email = ?";
     $stmt = $conn->prepare($checkEmail);
+    if (!$stmt) {
+        die("Database error (check): " . $conn->error);
+    }
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -32,6 +57,9 @@ if (isset($_POST['signUp'])) {
         $insertQuery = "INSERT INTO users (firstName, lastName, middleName, bday, gender, contactNumber, email, password_hash)
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($insertQuery);
+        if (!$stmt) {
+            die("Database error (insert): " . $conn->error);
+        }
         $stmt->bind_param("ssssssss", $firstName, $lastName, $middleName, $birthday, $gender, $contact, $email, $password);
 
         if ($stmt->execute()) {
@@ -41,7 +69,7 @@ if (isset($_POST['signUp'])) {
             </script>";
         } else {
             echo "<script>
-            alert('Error: " . $stmt->error . "');
+            alert('Registration error: " . addslashes($stmt->error) . "');
             window.location.href = 'index.php';
             </script>";
         }
@@ -49,14 +77,19 @@ if (isset($_POST['signUp'])) {
     $stmt->close();
 }
 
-//Login
+// ============================================================
+// LOGIN
+// ============================================================
 if (isset($_POST['signIn'])) {
-    $email = $_POST['email'];
+    $email        = trim($_POST['email']);
     $inputPassword = $_POST['password_hash'];
-    $maxAttempts = 3;
+    $maxAttempts  = 3;
 
     $sql = "SELECT * FROM users WHERE email = ?";
     $stmt = $conn->prepare($sql);
+    if (!$stmt) {
+        die("Database error (login): " . $conn->error);
+    }
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -74,7 +107,6 @@ if (isset($_POST['signIn'])) {
                 $minutes = floor($remainingSeconds / 60);
                 $seconds = $remainingSeconds % 60;
 
-                // Set error message to session and redirect back
                 $_SESSION['login_error'] = "Account temporarily locked. Try again in {$minutes} minute(s) and {$seconds} second(s).";
                 header("Location: index.php");
                 exit();
@@ -105,7 +137,7 @@ if (isset($_POST['signIn'])) {
             </script>";
             exit();
         } else {
-            // Failed login, increment attempts and set error message
+            // Failed login, increment attempts
             $attempts = $row['login_attempts'] + 1;
             $updateQuery = "UPDATE users SET login_attempts = ?, last_attempt = NOW() WHERE email = ?";
             $updateStmt = $conn->prepare($updateQuery);
@@ -118,7 +150,6 @@ if (isset($_POST['signIn'])) {
             exit();
         }
     } else {
-        // No user found
         $_SESSION['login_error'] = "Invalid email or password.";
         header("Location: index.php");
         exit();

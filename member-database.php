@@ -1,14 +1,12 @@
 <?php
-// Database connection info
-$host = "localhost";
-$dbUser = "root";
-$dbPass = "";
-$dbName = "compass";  // your DB name
+// ============================================================
+// MEMBER SIGNUP HANDLER (travel-log members)
+// ============================================================
 
-// Create connection
-$conn = new mysqli($host, $dbUser, $dbPass, $dbName);
+require_once __DIR__ . '/config.php';
 
-// Check connection
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
@@ -17,12 +15,12 @@ if ($conn->connect_error) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Get and sanitize inputs
-    $username = $conn->real_escape_string(trim($_POST['destination']));
-    $email = $conn->real_escape_string(trim($_POST['email']));
-    $age = (int) $_POST['age'];
-    $contact = $conn->real_escape_string(trim($_POST['contact']));
+    $username = trim($_POST['destination']);
+    $email    = trim($_POST['email']);
+    $age      = (int) $_POST['age'];
+    $contact  = trim($_POST['contact']);
 
-    // Basic validation (you can expand this)
+    // Basic validation
     if (empty($username) || empty($email) || empty($age) || empty($contact)) {
         echo "Please fill all the fields.";
         exit;
@@ -38,18 +36,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit;
     }
 
-    // Prepare and execute insert query
     $stmt = $conn->prepare("INSERT INTO members (username, email, age, contact) VALUES (?, ?, ?, ?)");
     $stmt->bind_param("ssis", $username, $email, $age, $contact);
-    $stmt->execute();
-    if ($conn->query($sql) === TRUE) {
+
+    if ($stmt->execute()) {
         echo "<script>
             alert('You are now a member!');
             window.location.href = 'Travelog.php';
             </script>";
     } else {
-        echo "Error: " . $conn->error;
+        echo "Error: " . $stmt->error;
     }
+
+    $stmt->close();
 }
 
 $conn->close();

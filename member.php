@@ -9,13 +9,9 @@ if (!isset($_SESSION['email'])) {
 
 $email = $_SESSION['email'];
 
-// DB connection
-$host = "localhost";
-$dbUser = "root";
-$dbPass = "";
-$dbName = "compass";
+require_once __DIR__ . '/config.php';
 
-$conn = new mysqli($host, $dbUser, $dbPass, $dbName);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 if ($conn->connect_error) {
   die("Connection failed: " . $conn->connect_error);
 }
@@ -28,6 +24,7 @@ $stmt = $conn->prepare("SELECT * FROM members WHERE email = ? AND username IS NO
 $stmt->bind_param("s", $email);
 $stmt->execute();
 $result = $stmt->get_result();
+
 if ($result && $result->num_rows == 1) {
   $user = $result->fetch_assoc();
 } else {
@@ -37,10 +34,14 @@ if ($result && $result->num_rows == 1) {
 
 // Handle email submission and get user info
 if (isset($_POST['email'])) {
-  $email = $conn->real_escape_string(trim($_POST['email']));
+  $email = trim($_POST['email']);
 
   if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $result = $conn->query("SELECT * FROM members WHERE email='$email'");
+    $stmt = $conn->prepare("SELECT * FROM members WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
     if ($result && $result->num_rows == 1) {
       $user = $result->fetch_assoc();
     } else {
@@ -53,16 +54,18 @@ if (isset($_POST['email'])) {
 
 // Handle travel post submission
 if (isset($_POST['post']) && isset($_POST['user_id'])) {
-  $post = $conn->real_escape_string(trim($_POST['post']));
+  $post    = trim($_POST['post']);
   $user_id = (int) $_POST['user_id'];
 
   if ($post != "") {
-    $insert = $conn->query("INSERT INTO travel_posts (user_id, post) VALUES ($user_id, '$post')");
-    if ($insert) {
+    $stmt = $conn->prepare("INSERT INTO travel_posts (user_id, post) VALUES (?, ?)");
+    $stmt->bind_param("is", $user_id, $post);
+    if ($stmt->execute()) {
       $message = "Travel post added successfully!";
     } else {
       $message = "Error saving post: " . $conn->error;
     }
+    $stmt->close();
   } else {
     $message = "Post cannot be empty.";
   }
@@ -71,9 +74,9 @@ if (isset($_POST['post']) && isset($_POST['user_id'])) {
 // Fetch all posts
 $all_posts = [];
 $posts_result = $conn->query("
-    SELECT travel_posts.post, travel_posts.created_at, members.username 
-    FROM travel_posts 
-    JOIN members ON travel_posts.user_id = members.id 
+    SELECT travel_posts.post, travel_posts.created_at, members.username
+    FROM travel_posts
+    JOIN members ON travel_posts.user_id = members.id
     ORDER BY travel_posts.created_at DESC
 ");
 
@@ -230,7 +233,7 @@ $conn->close();
                 Posted by <strong><?= htmlspecialchars($post['username']) ?></strong>
                 on <?= htmlspecialchars($post['created_at']) ?>
                 <?php if ($isOwnPost): ?>
-                  — <em>(Your Post)</em>
+                  &mdash; <em>(Your Post)</em>
                 <?php endif; ?>
               </small>
               <hr />

@@ -1,0 +1,38 @@
+# ============================================================
+# Compass — .gitignore
+# ============================================================
+
+# --- Sensitive credentials (REAL data — do NOT push) ---
+config.php
+
+# --- Composer dependencies (reinstall with `composer install`) ---
+/vendor/
+
+# --- SQL dumps (optional local files) ---
+*.sql
+
+# --- Deployment guide (local reference) ---
+DEPLOYMENT_GUIDE.md
+
+# --- Archives / build artifacts ---
+Compass.zip
+*.zip
+*.tar.gz
+*.rar
+
+# --- OS junk files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# --- IDE / editor files ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# --- Logs ---
+*.log
+error_log
