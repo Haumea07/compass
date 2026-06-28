@@ -716,22 +716,14 @@ include("connect.php");
         } else {
           echo '<h2>Search Results for: ' . htmlspecialchars($query) . '</h2>';
 
-          $sql = "SELECT * FROM destinations WHERE 1=1";
-
-          // Keyword logic
+          $conditions = [];
+          $params = [];
+          $types = "";
           if (!empty($query)) {
-            if (is_numeric($query)) {
-              $sql .= " AND price <= " . mysqli_real_escape_string($conn, $query);
-            } else {
-              $safeQuery = mysqli_real_escape_string($conn, $query);
-              $sql .= " AND (
-            name LIKE '%$safeQuery%' OR 
-            description LIKE '%$safeQuery%' OR 
-            location LIKE '%$safeQuery%' OR 
-            activity LIKE '%$safeQuery%' OR 
-            duration LIKE '%$safeQuery%'
-          )";
-            }
+              $conditions[] = "(name LIKE ? OR description LIKE ? OR location LIKE ? OR activity LIKE ? OR duration LIKE ?)";
+              $likeQuery = "%$query%";
+              $types .= "sssss";
+              $params = array_merge($params, [$likeQuery, $likeQuery, $likeQuery, $likeQuery, $likeQuery]);
           }
 
           // Apply filters

@@ -24,7 +24,10 @@ $user = null;
 $message = "";
 
 // Check if email exists AND username is not empty
-$result = $conn->query("SELECT * FROM members WHERE email='$email' AND username IS NOT NULL AND username != ''");
+$stmt = $conn->prepare("SELECT * FROM members WHERE email = ? AND username IS NOT NULL AND username != ''");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$result = $stmt->get_result();
 if ($result && $result->num_rows == 1) {
   $user = $result->fetch_assoc();
 } else {

@@ -39,7 +39,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Prepare and execute insert query
-    $sql = "INSERT INTO members (username, email, age, contact) VALUES ('$username', '$email', $age, '$contact')";
+    $stmt = $conn->prepare("INSERT INTO members (username, email, age, contact) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param("ssis", $username, $email, $age, $contact);
+    $stmt->execute();
     if ($conn->query($sql) === TRUE) {
         echo "<script>
             alert('You are now a member!');
